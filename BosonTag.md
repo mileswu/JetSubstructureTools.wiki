@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Boson Tagging v2.0](#boson-tagging-v20)
+  - [Using in RootCore package (EL::Algorithm)](#using-in-rootcore-package-elalgorithm)
+    - [Overriding the jet used](#overriding-the-jet-used)
+  - [Initializing the Tool](#initializing-the-tool)
+    - [Tool Return Values](#tool-return-values)
+    - [Tagger Algorithm](#tagger-algorithm)
+      - [Smooth](#smooth)
+      - [Run-1](#run-1)
+    - [Recommendations File](#recommendations-file)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Boson Tagging v2.0
 
 For use on xAOD jets!
