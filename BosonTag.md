@@ -117,4 +117,4 @@ bool pass = (sqrt(YFilt(jet)) > 0.45);
 
 ### Recommendations File
 
-Two recommendations files are provided for WTagging and ZTagging. Look in [JetSubStructueUtils/data](https://github.com/kratsg/JetSubstructureTools/tree/master/JetSubStructureUtils/data) to see them.
+Two recommendations files are provided for WTagging and ZTagging. Look in [JetSubStructueUtils/data](https://github.com/mileswu/JetSubstructureTools/tree/master/JetSubStructureUtils/data) to see them.
