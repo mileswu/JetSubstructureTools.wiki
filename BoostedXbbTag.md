@@ -16,6 +16,8 @@
 
 For use on xAOD jets (+muons)!
 
+- This uses the [muon selector tool](https://twiki.cern.ch/twiki/bin/view/Atlas/MuonSelectionTool) to select the correct [muon quality](https://twiki.cern.ch/twiki/bin/view/Atlas/XAODMuon#How_to_retrieve_muon_quality_inf) 
+
 ## Using in RootCore package (EL::Algorithm)
 
 `cmt/Makefile.RootCore` include:
