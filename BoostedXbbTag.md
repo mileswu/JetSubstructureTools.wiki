@@ -2,7 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
-- [Xbb Tagging v1.0](#xbb-tagging-v20)
+- [Xbb Tagging v1.0](#xbb-tagging-v10)
   - [Using in RootCore package (EL::Algorithm)](#using-in-rootcore-package-elalgorithm)
     - [Overriding the jet used](#overriding-the-jet-used)
   - [Initializing the Tool](#initializing-the-tool)
