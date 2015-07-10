@@ -36,7 +36,14 @@ JetSubStructureUtils::BoostedXbbTag* m_higgsTagger = nullptr;
 Inside the `initialize()` call:
 ```c++
 // load up the Xbb tagger
-m_higgsTagger = new JetSubStructureUtils::BoostedXbbTag("medium");
+std::string wk_pt("medium");
+std::string recs_file("$ROOTCOREBIN/data/JetSubStructureUtils/config_13TeV_20150710_Htagging.dat");
+std::string boson_type("Higgs");
+std::string alg_name("AK10LCTRIMF5R20");
+int num_bTags(2);
+bool debug(false);
+bool verbose(false);
+m_higgsTagger = new JetSubStructureUtils::BoostedXbbTag(wk_pt, recs_file, boson_type, alg_name, num_bTags, debug, verbose);
 ```
 
 Inside `execute()` call:
