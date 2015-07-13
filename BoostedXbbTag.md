@@ -97,7 +97,6 @@ The tagging tool returns many different values. Negative values (less than zero)
   0    | Jet is not tagged
   -1   | Jet doesn't pass kinematic cuts
   -2   | A problem with the track jets
-  -3   | A problem with the muons
   -9   | A generic problem (tool configuration, missing values or variables)
 
 ### Tagger Algorithm
