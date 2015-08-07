@@ -46,7 +46,7 @@ static JetSubStructureUtils::BoostedXbbTag higgsTagger(wk_pt, recs_file, boson_t
 const xAOD::MuonContainer* muons = ...;
 const xAOD::JetContainer* jets = ...;
 for(auto jet: *jets)
-  bool isHiggsTagged = higgsTagger.result(*jet, muons);
+  int isHiggsTagged = higgsTagger.result(*jet, muons);
 ```
 
 ### Overriding the jet used
@@ -56,7 +56,7 @@ If your jet doesn't have any of the appropriate decorations for whatever reason,
 const xAOD::MuonContainer* muons = ...;
 const xAOD::JetContainer* jets = ...;
 for(auto jet: *jets)
-  bool isHiggsTagged = m_higgsTagger.result(*jet, "AK10LCTRIMF5R20", muons);
+  int isHiggsTagged = m_higgsTagger.result(*jet, "AK10LCTRIMF5R20", muons);
 ```
 
 The string for the second argument must match one of the columns in the provided configuration file.
