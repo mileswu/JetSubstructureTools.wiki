@@ -30,35 +30,23 @@ Header include:
 #include "JetSubStructureUtils/BoostedXbbTag.h"
 ```
 
-Add a private member variable to your eventloop algorithm's header
-```c++
-JetSubStructureUtils::BoostedXbbTag* m_higgsTagger = nullptr;
-```
+Inside execute() call:
 
-Inside the `initialize()` call:
 ```c++
 // load up the Xbb tagger
-std::string wk_pt("medium");
-std::string recs_file("$ROOTCOREBIN/data/JetSubStructureUtils/config_13TeV_20150710_Htagging.dat");
-std::string boson_type("Higgs");
-std::string alg_name("AK10LCTRIMF5R20");
-int num_bTags(2);
-bool debug(false);
-bool verbose(false);
-m_higgsTagger = new JetSubStructureUtils::BoostedXbbTag(wk_pt, recs_file, boson_type, alg_name, num_bTags, debug, verbose);
-```
+static std::string wk_pt("medium");
+static std::string recs_file("$ROOTCOREBIN/data/JetSubStructureUtils/config_13TeV_20150710_Htagging.dat");
+static std::string boson_type("Higgs");
+static std::string alg_name("AK10LCTRIMF5R20");
+static int num_bTags(2);
+static bool debug(false);
+static bool verbose(false);
+static JetSubStructureUtils::BoostedXbbTag higgsTagger(wk_pt, recs_file, boson_type, alg_name, num_bTags, debug, verbose);
 
-Inside `execute()` call:
-```c++
 const xAOD::MuonContainer* muons = ...;
 const xAOD::JetContainer* jets = ...;
 for(auto jet: *jets)
-  bool isHiggsTagged = m_higgsTagger.result(*jet, muons);
-```
-
-Inside `finalize()` call:
-```c++
-if(m_higgsTagger) delete m_higgsTagger;
+  bool isHiggsTagged = higgsTagger.result(*jet, muons);
 ```
 
 ### Overriding the jet used
