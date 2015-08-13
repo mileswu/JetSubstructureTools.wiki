@@ -5,6 +5,7 @@
 - [Xbb Tagging v1.0](#xbb-tagging-v10)
   - [Using in RootCore package (EL::Algorithm)](#using-in-rootcore-package-elalgorithm)
     - [Overriding the jet used](#overriding-the-jet-used)
+    - [Muons in the StoreGate](#muons-in-the-storegate)
   - [Initializing the Tool](#initializing-the-tool)
     - [Tool Return Values](#tool-return-values)
     - [Tagger Algorithm](#tagger-algorithm)
@@ -60,6 +61,17 @@ for(auto jet: *jets)
 ```
 
 The string for the second argument must match one of the columns in the provided configuration file.
+
+### Muons in the StoreGate
+
+The tool provides an ElementLink from the jet to the closest matched muon. In order for ElementLinks to work properly (to find the muon in the context of the StoreGate), the muon container being passed in must exist in the TEvent or TStore. A simple line like
+
+```c++
+m_store->record(muons, "MuonsShallow");
+m_store->record(muons_aux, "MuonsShallowAux.");
+```
+
+will not only make sure that this exists in the context of StoreGate, but it will also manage your memory for you and make sure that the xAOD objects are cleaned up appropriately.
 
 ## Initializing the Tool
 
