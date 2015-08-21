@@ -97,7 +97,6 @@ The tagging tool returns many different values. Negative values (less than zero)
 -------|--------
   1    | Jet is tagged
   0    | Jet is not tagged
-  -1   | Jet doesn't pass kinematic cuts
   -2   | A problem with the track jets
   -5   | Jet does not pass basic kinematic selections
   -9   | A generic problem (tool configuration, missing values or variables)
