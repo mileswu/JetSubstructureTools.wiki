@@ -40,9 +40,10 @@ static std::string recs_file("$ROOTCOREBIN/data/JetSubStructureUtils/config_13Te
 static std::string boson_type("Higgs");
 static std::string alg_name("AK10LCTRIMF5R20");
 static int num_bTags(2);
+static std::string decor_prefix("");
 static bool debug(false);
 static bool verbose(false);
-static JetSubStructureUtils::BoostedXbbTag higgsTagger(wk_pt, recs_file, boson_type, alg_name, num_bTags, debug, verbose);
+static JetSubStructureUtils::BoostedXbbTag higgsTagger(wk_pt, recs_file, boson_type, alg_name, num_bTags, decor_prefix, debug, verbose);
 
 const xAOD::MuonContainer* muons = ...;
 const xAOD::JetContainer* jets = ...;
@@ -84,6 +85,7 @@ recommendations file | path to the recommendations file | ...
 boson type | which kind of boson to tag | Higgs
 algorithm name | which algorithm to use for the jet | AK10LCTRIMF5R20
 bTag multiplicity | min num of required bTags | 2
+decoration prefix | string to prefix to decoration names | ""
 debug | enable debug output in case there are errors when trying to track down why you have more false tags | true, **false**
 verbose | significant verbosity to understand what the hell the tagger is doing | true, **false**
 
@@ -107,11 +109,14 @@ The main algorithm is quite involved and will be described more fully in depth h
 2. Get all AntiKt2TrackJets asssociated with the jet
   - Clean the track jets using the kinematic selections
 3. B-tag the two leading track-jets
+  - decorate the track-jets with the b-tagging decision
 4. If both track-jets are b-tagged, match the muon (if any) to these b-tagged track-jets
   - only use muons that have passed kinematic selections
   - if more than 1 muon matches a track jet (within the radius of the track jet), only use the muon closest in DR
+  - create an element link on the fat-jet to the matched muon
 5. Correct the fat-jet mass by putting the matched muon back
   - also correct for double-counting using the energy loss calculation
+  - decorate the fat jet with the corrected jet TLV
 6. Set a cut on the corrected fat jet mass
 7. Cut on the D2 of the fat-jet (D2 from calorimeter constituents only)
 
