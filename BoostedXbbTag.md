@@ -105,7 +105,7 @@ The tagging tool returns many different values. Negative values (less than zero)
 
 The main algorithm is quite involved and will be described more fully in depth here later. Read the code to see what goes on. In particular, the steps taken are
 
-1. Get all AntiKt2TrackJets asssociated with the jet
+1. Get all AntiKt2TrackJets asssociated with the jet's ungroomed parent
   - Clean the track jets using the kinematic selections
 1. B-tag the two leading track-jets
   - decorate the track-jets with the b-tagging decision
