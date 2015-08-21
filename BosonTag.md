@@ -65,7 +65,14 @@ verbose | significant verbosity to understand what the hell the tagger is doing 
 
 ### Tool Return Values
 
-The tagging tool returns four different values
+The tagging tool returns many different values. Negative values (less than zero) correspond to a problem with the jet or the muons. If you run into a problem, you might want to flip on `m_debug` or `m_verbose` to see the specific issue
+
+ value | meaning
+-------|--------
+  -5   | Jet does not pass basic kinematic selections
+  -9   | A generic problem (tool configuration, missing values or variables)
+
+If tagging was successful, there are 4 possible non-negative values:
 
 binary | value | meaning
 -------|-------|--------
