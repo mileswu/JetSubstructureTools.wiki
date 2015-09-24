@@ -77,8 +77,8 @@ If tagging was successful, there are 4 possible non-negative values:
 binary | value | meaning
 -------|-------|--------
 `00` | 0 | passed no cut
-`01` | 1 | pass substructure cut
-`10` | 2 | pass mass cut
+`01` | 1 | pass substructure cut only
+`10` | 2 | pass mass cut only
 `11` | 3 | pass both cuts
 
 The code to return the value is given by
