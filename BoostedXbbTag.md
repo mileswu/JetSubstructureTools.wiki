@@ -10,6 +10,9 @@
     - [Tool Return Values](#tool-return-values)
     - [Tagger Algorithm](#tagger-algorithm)
     - [Recommendations File](#recommendations-file)
+  - [Retrieving More Information](#retrieving-more-information)
+    - [Decorations](#decorations)
+    - [User Functions](#user-functions)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -17,7 +20,7 @@
 
 For use on xAOD jets (+muons)!
 
-- This uses the [muon selector tool](https://twiki.cern.ch/twiki/bin/view/Atlas/MuonSelectionTool) to select the correct [muon quality](https://twiki.cern.ch/twiki/bin/view/Atlas/XAODMuon#How_to_retrieve_muon_quality_inf) 
+- This uses the [muon selector tool](https://twiki.cern.ch/twiki/bin/view/Atlas/MuonSelectionTool) to select the correct [muon quality](https://twiki.cern.ch/twiki/bin/view/Atlas/XAODMuon#How_to_retrieve_muon_quality_inf)
 
 ## Using in RootCore package (EL::Algorithm)
 
@@ -125,7 +128,7 @@ The main algorithm is quite involved and will be described more fully in depth h
   - Clean the track jets using the kinematic selections
 1. B-tag the two leading track-jets
   - decorate the track-jets with the b-tagging decision
-1. If both track-jets are b-tagged, match the muon (if any) to these b-tagged track-jets
+1. If any track-jets are b-tagged, match the muon (if any) to these b-tagged track-jets
   - only use muons that have passed kinematic selections
   - if more than 1 muon matches a track jet (within the radius of the track jet), only use the muon closest in DR
   - create an element link on the fat-jet to the matched muon
@@ -138,3 +141,42 @@ The main algorithm is quite involved and will be described more fully in depth h
 ### Recommendations File
 
 One recommendation file is provided for HiggsTagging. Look in [JetSubStructueUtils/data](https://github.com/mileswu/JetSubstructureTools/tree/master/JetSubStructureUtils/data) to see it.
+
+## Retrieving More Information
+
+### Decorations
+
+The tool decorates the jet with a bunch of extra information that can be useful for analyzers in various contexts. The table below lists the decorations available on the jet after the tool has computed a tagging result for it.
+
+All names are prefixed by `m_decor_prefix` which is part of the [tool configuration](#initializing-the-tool).
+
+type                                    | name            | meaning
+----------------------------------------|-----------------|------------------------------------
+`ElementLink<xAOD::IParticleContainer>` | MatchedMuonLink | an ElementLink to the matched muon
+`TLorentzVector`                        | CorrectedJetP4  | a 4-vector representing the corrected jet kinematics
+`std::pair<float, float>`               | MassWindow      | the lower and upper bounds of the mass window
+`std::pair<float, std::string>`         | D2Pivot         | the D2 Cut applied and the direction
+
+In addition to the above, the associated track jets are decorated on whether or not they have been b-tagged by the tool
+
+type                                    | name            | meaning
+----------------------------------------|-----------------|------------------------------------
+`int`                                   | isB             | b-tagging result of the given object
+
+
+### User Functions
+
+We provide some user functions for lazy coders to make it easier to grab the relevant information the tool uses for tagging. All of this information will only exist after the jet has been processed by the tool itself. Rather than elaborating, we just show a code example for all of these
+
+```c++
+for(auto jet: *jets){
+  int isHiggsTagged = higgsTagger.result(*jet, muons);
+  std::vector<const xAOD::Jet*> btagged_track_jets = get_bTagged_trackJets(*jet);
+  const xAOD::Muon* matched_muon = get_matched_muon(*jet);
+  TLorentzVector correctedJet = get_correctedJet_TLV(*jet);
+  std::pair<float, float> massWindow = get_mass_window(*jet);
+  std::pair<float, std::string> D2Cut = get_D2_pivot(*jet);
+}
+```
+
+See the source code to see how these functions work (they are *very*, **very**, ***very*** simple).
