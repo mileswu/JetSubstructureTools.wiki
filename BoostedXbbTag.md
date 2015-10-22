@@ -170,12 +170,12 @@ We provide some user functions for lazy coders to make it easier to grab the rel
 
 ```c++
 for(auto jet: *jets){
-  int isHiggsTagged = higgsTagger.result(*jet, muons);
-  std::vector<const xAOD::Jet*> btagged_track_jets = get_bTagged_trackJets(*jet);
-  const xAOD::Muon* matched_muon = get_matched_muon(*jet);
-  TLorentzVector correctedJet = get_correctedJet_TLV(*jet);
-  std::pair<float, float> massWindow = get_mass_window(*jet);
-  std::pair<float, std::string> D2Cut = get_D2_pivot(*jet);
+  int isHiggsTagged = hT.result(*jet, muons);
+  std::vector<const xAOD::Jet*> btagged_track_jets = hT.get_bTagged_trackJets(*jet);
+  const xAOD::Muon* matched_muon = hT.get_matched_muon(*jet);
+  TLorentzVector correctedJet = hT.get_correctedJet_TLV(*jet);
+  std::pair<float, float> massWindow = hT.get_mass_window(*jet);
+  std::pair<float, std::string> D2Cut = hT.get_D2_pivot(*jet);
 }
 ```
 
