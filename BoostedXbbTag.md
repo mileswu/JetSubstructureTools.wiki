@@ -13,6 +13,7 @@
   - [Retrieving More Information](#retrieving-more-information)
     - [Decorations](#decorations)
     - [User Functions](#user-functions)
+      - [Particular Analysis Examples](#particular-analysis-examples)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -176,6 +177,29 @@ for(auto jet: *jets){
   TLorentzVector correctedJet = hT.get_correctedJet_TLV(*jet);
   std::pair<float, float> massWindow = hT.get_mass_window(*jet);
   std::pair<float, std::string> D2Cut = hT.get_D2_pivot(*jet);
+}
+```
+
+#### Particular Analysis Examples
+
+```c++
+for(const auto& jet: *jets){
+  switch(hT.result(*jet, muons)){
+    // the case where D2 and bTag pass, but the mass cut doesn't
+    case 3:
+      std::pair<float, float> massWindow = hT.get_mass_window(*jet);
+      if(jet->m() < massWindow.first) // lower than window
+        // ...
+      if(jet->m() > massWindow.second) // higher than window
+        // ...
+    break;
+
+    // the case where mass and D2 pass, but bTag doesn't
+    case 6:
+      std::vector<xAOD::Jet*> btaggedTrackJets = hT.get_bTagged_trackJets(*jet);
+      bTaggedTrackJets.size(); // number of btagged track jets
+    break;
+  }
 }
 ```
 
