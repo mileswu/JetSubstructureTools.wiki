@@ -91,15 +91,31 @@ verbose | significant verbosity to understand what the hell the tagger is doing 
 
 ### Tool Return Values
 
-The tagging tool returns many different values. Negative values (less than zero) correspond to a problem with the jet or the muons. Nonneggative (0, 1) correspond to the tagger working but either not tagged (0) or tagged (1). If you run into a problem, you might want to flip on `m_debug` or `m_verbose` to see the specific issue
+The tagging tool returns many different values. Negative values (less than zero) correspond to a problem with the jet or the muons. If you run into a problem, you might want to flip on `m_debug` or `m_verbose` to see the specific issue
 
  value | meaning
 -------|--------
-  1    | Jet is tagged
-  0    | Jet is not tagged
   -2   | A problem with the track jets
   -5   | Jet does not pass basic kinematic selections
   -9   | A generic problem (tool configuration, missing values or variables)
+
+If tagging was successful, there are 8 possible non-negative values:
+
+binary | value | meaning
+-------|-------|--------
+`000`  |     0 | passed no cuts
+`001`  |     1 | passed bTag cut only
+`010`  |     2 | passed D2 cut only
+`011`  |     3 | passed: bTag, D2
+`100`  |     4 | passed mass only
+`101`  |     5 | passed: mass, bTag
+`110`  |     6 | passed: mass, D2
+`111`  |     7 | pass all cuts
+
+The code to return the value is given by
+```c++
+return static_cast<int>((pass_mass << 2)|(pass_d2 << 1)|(pass_btag << 0));
+```
 
 ### Tagger Algorithm
 
