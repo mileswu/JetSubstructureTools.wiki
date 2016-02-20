@@ -16,7 +16,7 @@
 
 # Boson Tagging v2.0
 
-For use on xAOD jets!
+For use on xAOD jets! See [this paper](https://indico.cern.ch/event/393316/contribution/5/attachments/787018/1078803/RunIICrossChecks.pdf) for more information.
 
 ## Using in RootCore package (EL::Algorithm)
 
